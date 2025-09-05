@@ -1,0 +1,108 @@
+@use '../assets/reset.scss';
+@use '../assets/const.scss' as *;
+
+
+.slider {
+    padding: 70px 80px 100px;
+}
+
+.slider__top {
+    @include flex-x($jc: center, $ai: center);
+    gap: 18px;
+    margin-bottom: 30px;
+
+    hr {
+        border: 3px solid #000;
+        width: 41px;
+        height: 0px;
+        margin: 0;
+    }
+
+    .slider__title {
+        font-family: $font-family;
+        font-weight: 500;
+        font-size: 45px;
+        line-height: 138%;
+        text-transform: capitalize;
+        color: #000;
+    }
+}
+
+.slider__container {
+    @include flex-x($ai: center);
+    gap: 30px;
+
+    .slider__arrow {
+        cursor: pointer;
+        padding: 10px;
+        background: rgba(177, 176, 176, 0.18);
+        border-radius: 50%;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        user-select: none;
+        
+        &:hover {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+        
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+
+    .slider__items-wrapper {
+        width: calc(3 * 309px + 2 * 49px);
+        overflow: hidden;
+        border-radius: 13px;
+    }
+
+    .slider__items {
+        @include flex-x();
+        gap: 49px;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        width: fit-content;
+
+        .slider__item {
+            border: 1px solid #dedede;
+            border-radius: 13px;
+            width: 309px;
+            height: 349px;
+            background: rgba(217, 217, 217, 0.15);
+            @include flex-y($jc: center, $ai: center);
+            padding: 20px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                border-color: #bbb;
+            }
+            
+            img {
+                width: 205px;
+                height: auto;
+                object-fit: contain;
+                margin-bottom: 15px;
+                border-radius: 8px;
+            }
+            
+            h3 {
+                font-family: $font-family;
+                font-weight: 600;
+                font-size: 18px;
+                text-align: center;
+                margin-bottom: 8px;
+                color: #000;
+            }
+            
+            p {
+                font-family: $font-family;
+                font-weight: 700;
+                font-size: 20px;
+                text-align: center;
+                color: #000;
+            }
+        }
+    }
+}

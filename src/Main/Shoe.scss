@@ -1,0 +1,165 @@
+@use '../assets/reset.scss';
+@use '../assets/const.scss' as *;
+
+
+.main__catalog-item {
+    border: 2px solid #dedede;
+    border-radius: 20px;
+    width: 30%;
+    background: #fff;   
+    padding: 27px 67px 57px 55px;
+    position: relative;
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+        box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .main__catalog-img {
+        width: 100%;
+        border-radius: 12px;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover .main__catalog-img {
+        transform: scale(1.02);
+    }
+
+    .main__catalog-title {
+        font-family: $font-family;
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 138%;
+        color: #000;
+        margin: 10px 0 10px;
+    }
+
+    .main__catalog-description {
+        font-family: $font-family;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 138%;
+        color: #666;
+    } 
+
+    .main__catalog-note {
+        position: absolute;
+        top: 40px;
+        left: -2px;
+        font-family: $font-family;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 138%;
+        text-transform: capitalize;
+        color: #fff;
+        background: linear-gradient(135deg, #000, #333);
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 0 5px 5px 0;
+        box-shadow: 8px 16px 17px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .main__catalog-show {
+        position: absolute;
+        bottom: 42px;
+        right: 40px;
+        background: linear-gradient(135deg, #000, #333);
+        border-radius: 50%;
+        display: inline-block;
+        width: 60px;
+        height: 60px;
+        @include flex-x($jc: center, $ai: center);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.2);
+        z-index: 1;
+
+        &:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #333, #555);
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        svg {
+            transition: transform 0.3s ease;
+        }
+
+        &.rotated svg {
+            transform: rotate(180deg);
+        }
+
+        &:hover svg {
+            transform: translateY(2px);
+        }
+
+        &.rotated:hover svg {
+            transform: rotate(180deg) translateY(-2px);
+        }
+    }
+}
+
+.main__catalog-showAfter {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 0;
+    margin-top: 15px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(-20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+    
+    &.show {
+        opacity: 1;
+        max-height: 150px;
+        transform: translateY(0);
+        padding: 20px;
+    }
+    
+    .main__catalog-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .main__catalog-detail-item {
+        display: flex;
+        flex-direction: column;
+        
+        .label {
+            font-family: $font-family;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 138%;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-family: $font-family;
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 138%;
+            color: #000;
+        }
+    }
+
+    .main__catalog-price {
+        font-family: $font-family;
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 138%;
+        color: #000;
+        text-align: center;
+        padding: 12px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1);
+        margin-right: 30px;
+    }
+}

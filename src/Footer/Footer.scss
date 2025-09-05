@@ -1,0 +1,59 @@
+@use '../assets/reset.scss';
+@use '../assets/const.scss' as *;
+
+
+#footer {
+    padding: 70px 125px 50px;
+    background: black;
+}
+
+.footer__container {
+    @include flex-x();
+
+    .footer__left {
+        @include flex-x();
+        gap: 100px;
+    }
+
+    .footer__logo {
+        font-family: $font-family;
+        font-weight: 800;
+        font-size: 59px;
+        line-height: 154%;
+        text-transform: capitalize;
+        color: white;
+    }
+
+    .footer__contacts {
+        @include flex-x();
+        gap: 20px;
+
+        img {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            filter: brightness(0) invert(1);
+            transition: 0.3s;
+
+            &:hover {
+                filter: brightness(0) invert(0.5);
+            }
+        }
+    }
+
+    .footer__sponsors {
+        @include flex-x();
+        gap: 50px;
+    }    
+}
+
+.footer__copyright {
+    text-align: center;
+    margin-top: 30px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 154%;
+    text-transform: lowercase;
+    color: #fff;
+}
